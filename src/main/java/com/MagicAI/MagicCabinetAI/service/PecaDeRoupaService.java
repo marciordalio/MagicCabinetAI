@@ -1,14 +1,17 @@
 package com.MagicAI.MagicCabinetAI.service;
 
 import com.MagicAI.MagicCabinetAI.repository.RoupaRepository;
-import com.MagicAI.MagicCabinetAI.roupa.dto.PecaRoupaReq;
-import com.MagicAI.MagicCabinetAI.roupa.dto.PecaRoupaRes;
-import com.MagicAI.MagicCabinetAI.roupa.PecaDeRoupa;
-import com.MagicAI.MagicCabinetAI.roupa.PecaDeRoupaMapper;
+import com.MagicAI.MagicCabinetAI.model.dto.PecaRoupaReq;
+import com.MagicAI.MagicCabinetAI.model.dto.PecaRoupaRes;
+import com.MagicAI.MagicCabinetAI.model.PecaDeRoupa;
+import com.MagicAI.MagicCabinetAI.model.PecaDeRoupaMapper;
 import com.MagicAI.MagicCabinetAI.excpetions.NotFound;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
+
+
+
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,9 +23,10 @@ public class PecaDeRoupaService {
 
     private PecaDeRoupaMapper pecaDeRoupaMapper;
 
-    public PecaDeRoupaService(RoupaRepository roupaRepository, PecaDeRoupaMapper roupaMapper) {
+
+    public PecaDeRoupaService(RoupaRepository roupaRepository, PecaDeRoupaMapper pecaDeRoupaMapper ) {
         this.roupaRepository = roupaRepository;
-        this.pecaDeRoupaMapper = roupaMapper;
+        this.pecaDeRoupaMapper = pecaDeRoupaMapper;
     }
 
     List<String> nomesCampos = new ArrayList<>();
@@ -54,13 +58,13 @@ public class PecaDeRoupaService {
             nomesCampos.add("nome,");
         }
 
-        if (req.categoria() != null){
-            pecaDeRoupa.setCategoria(req.categoria());
+        if (req.categoriaRoupa() != null){
+            pecaDeRoupa.setCategoriaRoupa(req.categoriaRoupa());
             nomesCampos.add("cateoria,");
         }
 
         if (req.estadoRoupa() != null){
-            pecaDeRoupa.setCategoria(req.categoria());
+            pecaDeRoupa.setCategoriaRoupa(req.categoriaRoupa());
             nomesCampos.add("estado da roupa,");
         }
 
@@ -87,6 +91,14 @@ public class PecaDeRoupaService {
         List<PecaRoupaRes> pecaRoupaRes = new ArrayList<>();
         pecasDeRoupas.forEach(pecaDeRoupa -> pecaRoupaRes.add(pecaDeRoupaMapper.map(pecaDeRoupa)));
         return pecaRoupaRes;
+    }
+
+    public List<PecaRoupaRes> listarTodasPecasDeRoupas (){
+        return roupaRepository
+                .findAll()
+                .stream()
+                .map(x-> pecaDeRoupaMapper.map(x))
+                .toList();
     }
 
     public List<String> getNomesCampos(){

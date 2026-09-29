@@ -1,4 +1,8 @@
-package com.MagicAI.MagicCabinetAI.roupa;
+package com.MagicAI.MagicCabinetAI.model;
+import com.MagicAI.MagicCabinetAI.model.enums.CategoriaRoupa;
+import com.MagicAI.MagicCabinetAI.model.enums.EstampaRoupa;
+import com.MagicAI.MagicCabinetAI.model.enums.MaterialRoupa;
+import com.MagicAI.MagicCabinetAI.model.enums.TipoRoupa;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
@@ -16,9 +20,6 @@ public class PecaDeRoupa {
     @Column(name = "nome", nullable = false, length = 255)
     private String nome;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "categoria", nullable = false)
-    private CategoriaRoupa categoria;
 
     @Column(name = "quantidade", nullable = false)
     private Integer quantidade;
@@ -29,6 +30,18 @@ public class PecaDeRoupa {
     @Enumerated(EnumType.STRING)
     @Column(name = "tipo_roupa", nullable = false)
     private TipoRoupa tipoRoupa;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "categoria_roupa", nullable = false)
+    private CategoriaRoupa categoriaRoupa;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "estampa_roupa")
+    private EstampaRoupa estampaRoupa;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "material_roupa")
+    private MaterialRoupa materialRoupa;
 
     public Long getId() {
         return id;
@@ -46,12 +59,13 @@ public class PecaDeRoupa {
         this.nome = nome;
     }
 
-    public CategoriaRoupa getCategoria() {
-        return categoria;
+
+    public CategoriaRoupa getCategoriaRoupa() {
+        return categoriaRoupa;
     }
 
-    public void setCategoria(CategoriaRoupa categoria) {
-        this.categoria = categoria;
+    public void setCategoriaRoupa(CategoriaRoupa categoriaRoupa) {
+        this.categoriaRoupa = categoriaRoupa;
     }
 
     public Integer getQuantidade() {
@@ -76,5 +90,21 @@ public class PecaDeRoupa {
 
     public void setTipoRoupa(TipoRoupa tipoRoupa) {
         this.tipoRoupa = tipoRoupa;
+    }
+
+    public EstampaRoupa getEstampaRoupa() {
+        return estampaRoupa;
+    }
+
+    public void setEstampaRoupa(EstampaRoupa estampaRoupa) {
+        this.estampaRoupa = estampaRoupa;
+    }
+
+    public MaterialRoupa getMaterialRoupa() {
+        return materialRoupa;
+    }
+
+    public void setMaterialRoupa(MaterialRoupa materialRoupa) {
+        this.materialRoupa = materialRoupa;
     }
 }

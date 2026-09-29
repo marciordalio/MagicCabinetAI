@@ -1,7 +1,7 @@
-package com.MagicAI.MagicCabinetAI.roupa;
+package com.MagicAI.MagicCabinetAI.model;
 
-import com.MagicAI.MagicCabinetAI.roupa.dto.PecaRoupaReq;
-import com.MagicAI.MagicCabinetAI.roupa.dto.PecaRoupaRes;
+import com.MagicAI.MagicCabinetAI.model.dto.PecaRoupaReq;
+import com.MagicAI.MagicCabinetAI.model.dto.PecaRoupaRes;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -12,20 +12,24 @@ public class PecaDeRoupaMapper {
 
         return new PecaRoupaRes(
                 roupa.getNome(),
-                roupa.getCategoria(),
+                roupa.getCategoriaRoupa(),
                 roupa.getQuantidade(),
                 roupa.getEstadoRoupa(),
-                roupa.getTipoRoupa()
+                roupa.getTipoRoupa(),
+                roupa.getEstampaRoupa(),
+                roupa.getMaterialRoupa()
         );
     }
 
     public PecaDeRoupa map(PecaRoupaReq req){
         PecaDeRoupa pecaDeRoupa = new PecaDeRoupa();
-        pecaDeRoupa.setCategoria(req.categoria());
+        pecaDeRoupa.setCategoriaRoupa(req.categoriaRoupa());
         pecaDeRoupa.setNome(req.nome());
         pecaDeRoupa.setEstadoRoupa(req.estadoRoupa());
         pecaDeRoupa.setQuantidade(req.quantidade());
         pecaDeRoupa.setTipoRoupa(req.tipoRoupa());
+        pecaDeRoupa.setEstampaRoupa(req.estampaRoupa());
+        pecaDeRoupa.setMaterialRoupa(req.materialRoupa());
         return pecaDeRoupa;
     }
 

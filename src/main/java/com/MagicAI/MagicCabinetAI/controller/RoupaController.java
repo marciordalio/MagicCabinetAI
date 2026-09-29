@@ -1,13 +1,15 @@
 package com.MagicAI.MagicCabinetAI.controller;
 
 
-import com.MagicAI.MagicCabinetAI.roupa.dto.PecaRoupaReq;
-import com.MagicAI.MagicCabinetAI.roupa.dto.PecaRoupaRes;
+import com.MagicAI.MagicCabinetAI.model.dto.PecaRoupaReq;
+import com.MagicAI.MagicCabinetAI.model.dto.PecaRoupaRes;
 import com.MagicAI.MagicCabinetAI.service.PecaDeRoupaService;
 import io.swagger.v3.oas.annotations.Parameter;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RequestMapping("/roupa")
 @RestController
@@ -20,8 +22,12 @@ public class RoupaController {
         this.roupaService = roupaService;
     }
 
-    //atualza
+    @GetMapping
+    public ResponseEntity<List<PecaRoupaRes>> l (){
+        return ResponseEntity
+                .ok(roupaService.listarTodasPecasDeRoupas());
 
+    }
 
     @GetMapping("/{id}")
     public ResponseEntity<PecaRoupaRes> getById(
