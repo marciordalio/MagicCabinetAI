@@ -9,18 +9,13 @@ import org.springframework.web.reactive.function.client.WebClient;
 @Configuration
 public class WebClientConfig {
 
+    @Value("${URL_KEY}")
+    private String urlKey;
 
-    @Value("${}")
-    private String chatGptUrl;
-
-
-    @Bean
-    public WebClient webClient (WebClient.Builder builder){
-        return builder
-                .baseUrl(chatGptUrl)
+    @Bean //este bean pode ser guardado e injeprompttado onde eu chamar
+    public WebClient webClient (){
+        return WebClient.builder()
+                .baseUrl(urlKey)
                 .build();
-
     }
-
-
 }
